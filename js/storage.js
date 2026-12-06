@@ -87,6 +87,7 @@ function getFriendRequests() {
 }
 function saveFriendRequests(list) {
   saveData(FRIEND_REQUESTS_KEY, list);
+<<<<<<< HEAD
 }
 
 /* =========================================================
@@ -142,4 +143,6 @@ function rememberTabAccount(email) {
 }
 function forgetTabAccount(email) {
   setTabAccounts(getTabAccounts().filter((e) => e !== email));
+=======
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
 }

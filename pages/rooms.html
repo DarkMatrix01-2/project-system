@@ -21,7 +21,10 @@
       <a class="tray-item" href="rooms.html" data-page="rooms"><span class="material-icons-round">chat</span><span class="label">Chatroom</span></a>
       <a class="tray-item" href="tasks.html" data-page="tasks"><span class="material-icons-round">task_alt</span><span class="label">To do</span></a>
       <a class="tray-item" href="calendar.html" data-page="calendar"><span class="material-icons-round">calendar_month</span><span class="label">Calendar</span></a>
+<<<<<<< HEAD
       <a class="tray-item" href="resources.html" data-page="resources"><span class="material-icons-round">menu_book</span><span class="label">Resources</span></a>
+=======
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
     </nav>
   </aside>
 
@@ -59,7 +62,11 @@
           <a class="tray-item" role="menuitem" href="friend-requests.html" data-page="friend-requests">
             Friends <span class="new-badge" id="friend-request-badge" hidden>0</span>
           </a>
+<<<<<<< HEAD
           <a class="tray-item" role="menuitem" href="login.html?add=1" data-page="add-account">Switch to another account</a>
+=======
+          <a class="tray-item" role="menuitem" href="login.html?add=1" data-page="add-account">Add another account</a>
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
           <button class="tray-item" role="menuitem" id="logout-open">Log out</button>
         </div>
       </div>
@@ -112,6 +119,7 @@
 
           <div class="messages" id="messages"></div>
 
+<<<<<<< HEAD
           <!-- file waiting to be sent + error line -->
           <div class="attach-preview" id="attach-preview" hidden></div>
           <p class="attach-status" id="attach-status" role="alert" hidden></p>
@@ -123,6 +131,11 @@
             </button>
             <input id="file-input" type="file" hidden>
             <input id="message-input" placeholder="Message — @ mention, paste a link, or attach" aria-label="Message" autocomplete="off">
+=======
+          <form class="chat-input-row" id="chat-form">
+            <div class="mention-popup" id="mention-popup"></div>
+            <input id="message-input" placeholder="Message the room — type @ to mention someone" aria-label="Message" autocomplete="off">
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
             <button class="send-btn" type="submit" aria-label="Send">
               <span class="material-icons-round" style="font-size:20px">send</span>
             </button>
@@ -150,7 +163,11 @@
     <form class="task-slideout-body" id="assign-form">
       <div class="field">
         <label for="assign-title">Title</label>
+<<<<<<< HEAD
         <input id="assign-title" maxlength="60" placeholder="e.g. Practice set" required>
+=======
+        <input id="assign-title" maxlength="16" placeholder="e.g. Practice set" required>
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
       </div>
       <div class="field">
         <label for="assign-desc">Description</label>
@@ -216,6 +233,7 @@
   </dialog>
 
   <!-- Shared delete confirmation -->
+<<<<<<< HEAD
   <!-- Image preview (opened by clicking a shared picture) -->
   <dialog class="modal image-modal" id="image-dialog" aria-labelledby="image-dialog-name">
     <h2 id="image-dialog-name"></h2>
@@ -226,6 +244,8 @@
     </div>
   </dialog>
 
+=======
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
   <dialog class="logout" id="confirm-dialog" aria-labelledby="confirm-title">
     <h2 id="confirm-title">Are you sure you want to delete "X"?</h2>
     <p id="confirm-detail" hidden></p>

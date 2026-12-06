@@ -61,6 +61,7 @@ async function loginRequest(email, password) {
   const users = readUsers();
   const user = users.find((u) => u.email === email.toLowerCase());
   if (!user || user.passwordHash !== (await hash(password))) return { ok: false };
+<<<<<<< HEAD
   user.lastLogin = new Date().toISOString(); // shown on the profile as "Last login"
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
   // sessionStorage, not localStorage: keeps this account scoped to this one tab,
@@ -71,6 +72,11 @@ async function loginRequest(email, password) {
     const tabAccounts = JSON.parse(sessionStorage.getItem("stackzen_tab_accounts")) || [];
     if (!tabAccounts.includes(user.email)) sessionStorage.setItem("stackzen_tab_accounts", JSON.stringify([...tabAccounts, user.email]));
   } catch (e) {}
+=======
+  // sessionStorage, not localStorage: keeps this account scoped to this one tab,
+  // so a second tab can log in as a different account without switching this one.
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify({ username: user.username, email: user.email }));
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
   return { ok: true, user };
 }
 

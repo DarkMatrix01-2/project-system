@@ -45,6 +45,7 @@
   dlg.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(); }); // Esc key
   $("logout-no").addEventListener("click", () => closeDialog());
   $("logout-yes").addEventListener("click", () => {
+<<<<<<< HEAD
     // The session lives in sessionStorage (per-tab), so logging out only touches this tab: drop the
     // session and forget this account from the switcher (other saved accounts stay available).
     try {
@@ -52,6 +53,11 @@
       if (current && current.email && typeof forgetTabAccount === "function") forgetTabAccount(current.email);
       sessionStorage.removeItem("stackzen_session");
     } catch (e) {}
+=======
+    // The session now lives in sessionStorage (per-tab), so clearing this tab's
+    // sessionStorage is all logout needs to do -- other tabs' sessions are untouched.
+    try { sessionStorage.clear(); } catch (e) {}
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
     closeDialog(() => { window.location.href = LOGIN_PAGE; }); // back to the login form
   });
 

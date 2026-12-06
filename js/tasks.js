@@ -54,7 +54,11 @@ function addAssignedTask({ title, description, due }) {
   const task = {
     id: makeId(),
     listId: list.id,
+<<<<<<< HEAD
     title: title.slice(0, MAX_TASK_TITLE),
+=======
+    title: title.slice(0, 16),
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
     description: description || "",
     due: due || "",
     status: "todo",
