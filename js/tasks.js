@@ -17,20 +17,48 @@ function makeId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
 
+// Scoped (not loadData/saveData) so every account gets its own lists and tasks —
+// see storage.js: loadUserData/saveUserData suffix the key with the session's email.
 function getLists() {
-  return loadData(LISTS_KEY, []);
+  return loadUserData(LISTS_KEY, []);
 }
 
 function saveLists(lists) {
-  saveData(LISTS_KEY, lists);
+  saveUserData(LISTS_KEY, lists);
 }
 
 function getTasks() {
-  return loadData(TASKS_KEY, []);
+  return loadUserData(TASKS_KEY, []);
 }
 
 function saveTasks(tasks) {
-  saveData(TASKS_KEY, tasks);
+  saveUserData(TASKS_KEY, tasks);
+}
+
+/* Used by the chatroom's "Add to my tasks" button: drops a task into the
+   current account's "Assigned to me" list, creating that list the first
+   time it's needed. Returns the new task. */
+function addAssignedTask({ title, description, due }) {
+  const lists = getLists();
+  let list = lists.find((l) => l.name === "Assigned to me");
+  if (!list) {
+    list = { id: makeId(), name: "Assigned to me", description: "Tasks teammates assigned you in chat." };
+    lists.push(list);
+    saveLists(lists);
+  }
+  const tasks = getTasks();
+  const task = {
+    id: makeId(),
+    listId: list.id,
+    title: title.slice(0, 16),
+    description: description || "",
+    due: due || "",
+    status: "todo",
+    starred: false,
+  };
+  tasks.push(task);
+  saveTasks(tasks);
+  return task;
 }
 
 /* Today as YYYY-MM-DD in the user's own time zone. */

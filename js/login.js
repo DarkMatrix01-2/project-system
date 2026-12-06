@@ -60,7 +60,9 @@ async function hash(text) {
 async function loginRequest(email, password) {
   const user = readUsers().find((u) => u.email === email.toLowerCase());
   if (!user || user.passwordHash !== (await hash(password))) return { ok: false };
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ username: user.username, email: user.email }));
+  // sessionStorage, not localStorage: keeps this account scoped to this one tab,
+  // so a second tab can log in as a different account without switching this one.
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify({ username: user.username, email: user.email }));
   return { ok: true, user };
 }
 
@@ -191,6 +193,6 @@ document.getElementById("continue-btn").addEventListener("click", () => {
 });
 
 document.getElementById("switch-btn").addEventListener("click", () => {
-  localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
   showView("login");
 });
