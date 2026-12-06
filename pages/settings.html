@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · StackZen</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Round">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="settings">
+
+  <!-- ===== SHELL (same block as index.html / tasks.html / rooms.html) ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Main menu">
+    <button class="tray-item" id="menu-toggle" aria-expanded="false" aria-label="Toggle menu">
+      <span class="material-icons-round">menu</span>
+    </button>
+    <nav class="side-nav">
+      <a class="tray-item" href="../index.html" data-page="home"><span class="material-icons-round">home</span><span class="label">Home</span></a>
+      <a class="tray-item" href="settings.html" data-page="settings"><span class="material-icons-round">settings</span><span class="label">Settings</span></a>
+      <a class="tray-item" href="rooms.html" data-page="rooms"><span class="material-icons-round">chat</span><span class="label">Chatroom</span></a>
+      <a class="tray-item" href="tasks.html" data-page="tasks"><span class="material-icons-round">task_alt</span><span class="label">To do</span></a>
+      <a class="tray-item" href="calendar.html" data-page="calendar"><span class="material-icons-round">calendar_month</span><span class="label">Calendar</span></a>
+      <a class="tray-item" href="resources.html" data-page="resources"><span class="material-icons-round">menu_book</span><span class="label">Resources</span></a>
+    </nav>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <p class="welcome">Welcome to <span class="brand">StackZen</span>, <span id="username">User</span></p>
+      <button class="round-btn" id="theme-toggle" aria-label="Toggle light or dark mode">
+        <span class="material-icons-round" id="theme-icon">dark_mode</span>
+      </button>
+      <div class="notif-wrap" id="notif-wrap">
+        <button class="round-btn" id="notif-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="Notifications">
+          <span class="material-icons-round">notifications</span>
+          <span class="notif-dot" id="notif-dot" hidden></span>
+        </button>
+        <div class="notif-popover" id="notif-popover" role="menu">
+          <div class="notif-popover-head">
+            <strong>Notifications</strong>
+            <button class="text-btn" id="notif-mark-all" type="button">Mark all as read</button>
+          </div>
+          <div class="notif-list" id="notif-list-preview"></div>
+          <button class="notif-show-all" id="notif-show-all" type="button">Show all</button>
+        </div>
+      </div>
+      <div class="profile">
+        <button class="avatar-btn" id="profile-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="Account">
+          <span class="material-icons-round">account_box</span>
+        </button>
+        <div class="profile-menu" id="profile-menu" role="menu">
+          <div class="profile-head">
+            <span class="material-icons-round big">account_box</span>
+            <strong id="profile-name">Username</strong>
+          </div>
+          <hr>
+          <a class="tray-item" role="menuitem" href="account.html" data-page="account">Account details</a>
+          <a class="tray-item" role="menuitem" href="friend-requests.html" data-page="friend-requests">
+            Friends <span class="new-badge" id="friend-request-badge" hidden>0</span>
+          </a>
+          <a class="tray-item" role="menuitem" href="login.html?add=1" data-page="add-account">Switch to another account</a>
+          <button class="tray-item" role="menuitem" id="logout-open">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <h2>Settings</h2>
+      <section class="panel">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-appearance" data-tab="appearance">Appearance</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-notifications" data-tab="notifications">Notifications</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-profile" data-tab="profile">Profile</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-security" data-tab="security">Security</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-data" data-tab="data">Data</button>
+        </div>
+
+        <!-- ===== Appearance (per device) ===== -->
+        <div class="tab-panel active" id="tab-appearance" role="tabpanel">
+          <div class="set-row">
+            <span class="material-icons-round set-icon">contrast</span>
+            <div class="set-info">
+              <div class="set-title">Theme</div>
+              <div class="set-sub">Light, dark, or follow your device.</div>
+            </div>
+            <div class="seg" id="theme-seg" role="radiogroup" aria-label="Theme">
+              <button type="button" class="tab-btn" role="radio" data-value="light"><span class="material-icons-round">light_mode</span>Light</button>
+              <button type="button" class="tab-btn" role="radio" data-value="dark"><span class="material-icons-round">dark_mode</span>Dark</button>
+              <button type="button" class="tab-btn" role="radio" data-value="system"><span class="material-icons-round">devices</span>Device</button>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <span class="material-icons-round set-icon">palette</span>
+            <div class="set-info">
+              <div class="set-title">Accent colour</div>
+              <div class="set-sub">Buttons, highlights and active tabs.</div>
+            </div>
+            <div class="swatches" id="accent-swatches" role="radiogroup" aria-label="Accent colour"></div>
+          </div>
+
+          <div class="set-row">
+            <span class="material-icons-round set-icon">menu_open</span>
+            <div class="set-info">
+              <div class="set-title">Sidebar on page load</div>
+              <div class="set-sub">Always open, always collapsed, or however you left it.</div>
+            </div>
+            <div class="seg" id="sidebar-seg" role="radiogroup" aria-label="Sidebar on page load">
+              <button type="button" class="tab-btn" role="radio" data-value="open">Open</button>
+              <button type="button" class="tab-btn" role="radio" data-value="collapsed">Collapsed</button>
+              <button type="button" class="tab-btn" role="radio" data-value="remember">Remember</button>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <span class="material-icons-round set-icon">animation</span>
+            <div class="set-info">
+              <div class="set-title">Reduce animations</div>
+              <div class="set-sub">Skips pop-ins, slides and the theme reveal.</div>
+            </div>
+            <button type="button" class="switch" id="motion-switch" role="switch" aria-checked="false" aria-label="Reduce animations"></button>
+          </div>
+        </div>
+
+        <!-- ===== Notifications (per account) ===== -->
+        <div class="tab-panel" id="tab-notifications" role="tabpanel" hidden>
+          <div class="set-row">
+            <span class="material-icons-round set-icon">alternate_email</span>
+            <div class="set-info">
+              <div class="set-title">Mentions</div>
+              <div class="set-sub">When someone @mentions you in a room.</div>
+            </div>
+            <button type="button" class="switch" role="switch" aria-checked="true" data-notif="mentions" aria-label="Mention notifications"></button>
+          </div>
+          <div class="set-row">
+            <span class="material-icons-round set-icon">task_alt</span>
+            <div class="set-info">
+              <div class="set-title">Task assignments</div>
+              <div class="set-sub">When a teammate assigns you a project task.</div>
+            </div>
+            <button type="button" class="switch" role="switch" aria-checked="true" data-notif="assignments" aria-label="Task assignment notifications"></button>
+          </div>
+          <div class="set-row">
+            <span class="material-icons-round set-icon">person_add</span>
+            <div class="set-info">
+              <div class="set-title">Friend requests</div>
+              <div class="set-sub">When someone asks to be your friend.</div>
+            </div>
+            <button type="button" class="switch" role="switch" aria-checked="true" data-notif="friendRequests" aria-label="Friend request notifications"></button>
+          </div>
+          <div class="set-row">
+            <span class="material-icons-round set-icon">schedule</span>
+            <div class="set-info">
+              <div class="set-title">Task deadlines</div>
+              <div class="set-sub">Overdue tasks, and ones due soon.</div>
+            </div>
+            <button type="button" class="switch" role="switch" aria-checked="true" data-notif="deadlines" aria-label="Deadline notifications"></button>
+          </div>
+          <div class="set-row" id="deadline-row">
+            <span class="material-icons-round set-icon">event</span>
+            <div class="set-info">
+              <div class="set-title">Deadline warning</div>
+              <div class="set-sub">How early a task counts as "due soon". Overdue tasks always show.</div>
+            </div>
+            <select class="set-select" id="deadline-days" aria-label="Deadline warning window">
+              <option value="0">Due today</option>
+              <option value="1">1 day ahead</option>
+              <option value="2">2 days ahead</option>
+              <option value="3">3 days ahead</option>
+              <option value="7">1 week ahead</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ===== Profile ===== -->
+        <div class="tab-panel" id="tab-profile" role="tabpanel" hidden>
+          <div class="set-row">
+            <span class="set-avatar" id="account-avatar">?</span>
+            <div class="set-info">
+              <div class="set-title" id="account-name">Username</div>
+              <div class="set-sub" id="account-email">email</div>
+            </div>
+            <a class="dlg-btn" id="view-profile-link" href="account.html" style="text-decoration:none;text-align:center">View profile</a>
+          </div>
+          <div class="set-row">
+            <span class="material-icons-round set-icon">badge</span>
+            <div class="set-info">
+              <div class="set-title">Username</div>
+              <div class="set-sub">Updates your name on messages, friends and assignments.</div>
+            </div>
+            <button type="button" class="dlg-btn" id="username-open">Change</button>
+          </div>
+          <div class="set-row">
+            <span class="material-icons-round set-icon">palette</span>
+            <div class="set-info">
+              <div class="set-title">Banner colour</div>
+              <div class="set-sub">Fades into the page behind your profile. Everyone who visits sees it.</div>
+            </div>
+            <div class="swatches" id="banner-swatches" role="radiogroup" aria-label="Banner colour"></div>
+          </div>
+          <div class="banner-preview" id="banner-preview" aria-hidden="true"></div>
+          <div class="set-row">
+            <span class="material-icons-round set-icon">notes</span>
+            <div class="set-info">
+              <div class="set-title">About Me</div>
+              <div class="set-sub" id="bio-preview">Tell people a little about yourself.</div>
+            </div>
+            <button type="button" class="dlg-btn" id="bio-open">Edit</button>
+          </div>
+        </div>
+
+        <!-- ===== Security ===== -->
+        <div class="tab-panel" id="tab-security" role="tabpanel" hidden>
+          <div class="set-row">
+            <span class="material-icons-round set-icon">key</span>
+            <div class="set-info">
+              <div class="set-title">Password</div>
+              <div class="set-sub">At least 8 characters.</div>
+            </div>
+            <button type="button" class="dlg-btn" id="password-open">Change</button>
+          </div>
+
+          <h3 class="set-group-title">Danger zone</h3>
+          <div class="set-row danger">
+            <span class="material-icons-round set-icon">person_remove</span>
+            <div class="set-info">
+              <div class="set-title">Delete account</div>
+              <div class="set-sub">Permanently removes your account, tasks, friends and messages.</div>
+            </div>
+            <button type="button" class="dlg-btn danger" id="delete-account-open">Delete</button>
+          </div>
+        </div>
+
+        <!-- ===== Data ===== -->
+        <div class="tab-panel" id="tab-data" role="tabpanel" hidden>
+          <h3 class="set-group-title">Your data</h3>
+          <div class="set-row">
+            <span class="material-icons-round set-icon">download</span>
+            <div class="set-info">
+              <div class="set-title">Export my data</div>
+              <div class="set-sub">Downloads a JSON file with your tasks, friends, settings and messages. Never includes your password.</div>
+            </div>
+            <button type="button" class="dlg-btn primary" id="export-btn">Export</button>
+          </div>
+
+          <h3 class="set-group-title">Danger zone</h3>
+          <div class="set-row danger">
+            <span class="material-icons-round set-icon">delete_sweep</span>
+            <div class="set-info">
+              <div class="set-title">Clear all tasks</div>
+              <div class="set-sub">Deletes every list and task on your account.</div>
+            </div>
+            <button type="button" class="dlg-btn danger" id="clear-tasks-btn">Clear</button>
+          </div>
+          <div class="set-row danger">
+            <span class="material-icons-round set-icon">speaker_notes_off</span>
+            <div class="set-info">
+              <div class="set-title">Delete my messages</div>
+              <div class="set-sub">Removes everything you've sent in every room. Other people's messages stay.</div>
+            </div>
+            <button type="button" class="dlg-btn danger" id="clear-messages-btn">Delete</button>
+          </div>
+          <div class="set-row danger">
+            <span class="material-icons-round set-icon">restart_alt</span>
+            <div class="set-info">
+              <div class="set-title">Reset settings</div>
+              <div class="set-sub">Puts every setting on this page back to its default. Your data is kept.</div>
+            </div>
+            <button type="button" class="dlg-btn" id="reset-settings-btn">Reset</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- About Me -->
+  <dialog class="modal" id="bio-dialog" aria-labelledby="bio-dialog-title">
+    <h2 id="bio-dialog-title">About Me</h2>
+    <form id="bio-form" novalidate>
+      <div class="field">
+        <textarea id="bio-input" class="bio-input" maxlength="300" placeholder="Your course, interests, what you're working on..." aria-label="About Me"></textarea>
+        <div class="char-count"><span id="bio-count">0</span>/300</div>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="dlg-btn">Save</button>
+        <button type="button" class="dlg-btn primary" id="bio-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Change username -->
+  <dialog class="modal" id="username-dialog" aria-labelledby="username-dialog-title">
+    <h2 id="username-dialog-title">Change username</h2>
+    <form id="username-form" novalidate>
+      <div class="field">
+        <input id="username-input" maxlength="14" placeholder="New username" aria-label="New username" autocomplete="off">
+        <p class="form-error" id="username-error"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="dlg-btn">Save</button>
+        <button type="button" class="dlg-btn primary" id="username-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Change password -->
+  <dialog class="modal" id="password-dialog" aria-labelledby="password-dialog-title">
+    <h2 id="password-dialog-title">Change password</h2>
+    <form id="password-form" novalidate>
+      <div class="field">
+        <input id="pw-current" type="password" placeholder="Current password" aria-label="Current password" autocomplete="current-password">
+      </div>
+      <div class="field">
+        <input id="pw-new" type="password" placeholder="New password" aria-label="New password" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <input id="pw-confirm" type="password" placeholder="Confirm new password" aria-label="Confirm new password" autocomplete="new-password">
+        <p class="form-error" id="password-error"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="dlg-btn">Save</button>
+        <button type="button" class="dlg-btn primary" id="password-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete account -->
+  <dialog class="modal" id="delete-dialog" aria-labelledby="delete-dialog-title">
+    <h2 id="delete-dialog-title">Delete your account?</h2>
+    <p class="set-sub" style="margin-bottom:.9rem">This permanently deletes your tasks, friends, friend requests and every message you've sent, and removes you from all rooms. It can't be undone.</p>
+    <form id="delete-form" novalidate>
+      <div class="field">
+        <input id="delete-username" placeholder="Type your username to confirm" aria-label="Type your username to confirm" autocomplete="off">
+      </div>
+      <div class="field">
+        <input id="delete-password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
+        <p class="form-error" id="delete-error"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="dlg-btn danger">Delete my account</button>
+        <button type="button" class="dlg-btn primary" id="delete-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="logout" id="logout-dialog" aria-labelledby="logout-title">
+    <h2 id="logout-title">Are you sure you want to logout?</h2>
+    <p>We're going to miss you!</p>
+    <button class="dlg-btn" id="logout-yes">Yes</button>
+    <button class="dlg-btn primary" id="logout-no" autofocus>No</button>
+  </dialog>
+  <!-- ===== END SHELL ===== -->
+
+  <dialog class="notif-expanded" id="notif-expanded" aria-labelledby="notif-expanded-title">
+    <div class="notif-expanded-head">
+      <h2 id="notif-expanded-title">Notifications</h2>
+      <button class="text-btn" id="notif-expanded-mark-all" type="button">Mark all as read</button>
+      <button class="icon-btn" id="notif-expanded-close" type="button" aria-label="Close"><span class="material-icons-round">close</span></button>
+    </div>
+    <div class="notif-expanded-list" id="notif-list-full"></div>
+  </dialog>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/confirm.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/settings_page.js"></script>
+</body>
+</html>

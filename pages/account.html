@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account · StackZen</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Round">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="account">
+
+  <!-- ===== SHELL (same block as the other pages) ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Main menu">
+    <button class="tray-item" id="menu-toggle" aria-expanded="false" aria-label="Toggle menu">
+      <span class="material-icons-round">menu</span>
+    </button>
+    <nav class="side-nav">
+      <a class="tray-item" href="../index.html" data-page="home"><span class="material-icons-round">home</span><span class="label">Home</span></a>
+      <a class="tray-item" href="settings.html" data-page="settings"><span class="material-icons-round">settings</span><span class="label">Settings</span></a>
+      <a class="tray-item" href="rooms.html" data-page="rooms"><span class="material-icons-round">chat</span><span class="label">Chatroom</span></a>
+      <a class="tray-item" href="tasks.html" data-page="tasks"><span class="material-icons-round">task_alt</span><span class="label">To do</span></a>
+      <a class="tray-item" href="calendar.html" data-page="calendar"><span class="material-icons-round">calendar_month</span><span class="label">Calendar</span></a>
+      <a class="tray-item" href="resources.html" data-page="resources"><span class="material-icons-round">menu_book</span><span class="label">Resources</span></a>
+    </nav>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <p class="welcome">Welcome to <span class="brand">StackZen</span>, <span id="username">User</span></p>
+      <button class="round-btn" id="theme-toggle" aria-label="Toggle light or dark mode">
+        <span class="material-icons-round" id="theme-icon">dark_mode</span>
+      </button>
+      <div class="notif-wrap" id="notif-wrap">
+        <button class="round-btn" id="notif-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="Notifications">
+          <span class="material-icons-round">notifications</span>
+          <span class="notif-dot" id="notif-dot" hidden></span>
+        </button>
+        <div class="notif-popover" id="notif-popover" role="menu">
+          <div class="notif-popover-head">
+            <strong>Notifications</strong>
+            <button class="text-btn" id="notif-mark-all" type="button">Mark all as read</button>
+          </div>
+          <div class="notif-list" id="notif-list-preview"></div>
+          <button class="notif-show-all" id="notif-show-all" type="button">Show all</button>
+        </div>
+      </div>
+      <div class="profile">
+        <button class="avatar-btn" id="profile-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="Account">
+          <span class="material-icons-round">account_box</span>
+        </button>
+        <div class="profile-menu" id="profile-menu" role="menu">
+          <div class="profile-head">
+            <span class="material-icons-round big">account_box</span>
+            <strong id="profile-name">Username</strong>
+          </div>
+          <hr>
+          <a class="tray-item" role="menuitem" href="account.html" data-page="account">Account details</a>
+          <a class="tray-item" role="menuitem" href="friend-requests.html" data-page="friend-requests">
+            Friends <span class="new-badge" id="friend-request-badge" hidden>0</span>
+          </a>
+          <a class="tray-item" role="menuitem" href="login.html?add=1" data-page="add-account">Switch to another account</a>
+          <button class="tray-item" role="menuitem" id="logout-open">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="profile-page"></main>
+  </div>
+
+  <dialog class="notif-expanded" id="notif-expanded" aria-labelledby="notif-expanded-title">
+    <div class="notif-expanded-head">
+      <h2 id="notif-expanded-title">Notifications</h2>
+      <button class="text-btn" id="notif-expanded-mark-all" type="button">Mark all as read</button>
+      <button class="icon-btn" id="notif-expanded-close" type="button" aria-label="Close"><span class="material-icons-round">close</span></button>
+    </div>
+    <div class="notif-expanded-list" id="notif-list-full"></div>
+  </dialog>
+
+  <dialog class="logout" id="logout-dialog" aria-labelledby="logout-title">
+    <h2 id="logout-title">Are you sure you want to logout?</h2>
+    <p>We're going to miss you!</p>
+    <button class="dlg-btn" id="logout-yes">Yes</button>
+    <button class="dlg-btn primary" id="logout-no" autofocus>No</button>
+  </dialog>
+  <!-- ===== END SHELL ===== -->
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/confirm.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/account.js"></script>
+</body>
+</html>
