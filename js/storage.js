@@ -87,6 +87,10 @@ function getFriendRequests() {
 }
 function saveFriendRequests(list) {
   saveData(FRIEND_REQUESTS_KEY, list);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 }
 
 /* =========================================================
@@ -142,4 +146,9 @@ function rememberTabAccount(email) {
 }
 function forgetTabAccount(email) {
   setTabAccounts(getTabAccounts().filter((e) => e !== email));
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 }

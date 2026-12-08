@@ -93,9 +93,21 @@ function closeDialog(dlg, done) {
 /* ---------- @mentions ---------- */
 // Only members of the CURRENT room are recognized as mentions -- matches the
 // autocomplete popup, which is also scoped to room members.
+<<<<<<< HEAD
 // Plain text + @mentions (used for the stretches of a message that are not links).
 function appendWithMentions(container, text, names) {
   if (!text) return;
+=======
+<<<<<<< HEAD
+// Plain text + @mentions (used for the stretches of a message that are not links).
+function appendWithMentions(container, text, names) {
+  if (!text) return;
+=======
+function renderMessageText(container, text) {
+  const room = currentRoom();
+  const names = room ? memberDetails(room).map((m) => m.username) : [];
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
   const pattern = /@([A-Za-z0-9_]{1,24})/g;
   let lastIndex = 0;
   let match;
@@ -115,6 +127,10 @@ function appendWithMentions(container, text, names) {
   if (lastIndex < text.length) container.append(text.slice(lastIndex));
 }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 /* ---------- links ----------
    Anything starting with http://, https:// or www. becomes a clickable link.
    Only http/https are accepted (so javascript: and data: links can never be made),
@@ -155,6 +171,11 @@ function renderMessageText(container, text) {
   appendWithMentions(container, text.slice(last), names);
 }
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 /* ---------- rendering: messages ---------- */
 function formatTime(iso) {
   return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
@@ -184,6 +205,10 @@ function createMessageEl(msg) {
   time.textContent = formatTime(msg.time);
   head.append(name, time);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
   body.append(head);
   if (msg.text) {
     const bubble = document.createElement("div");
@@ -192,6 +217,16 @@ function createMessageEl(msg) {
     body.append(bubble);
   }
   if (msg.attachment) body.append(createAttachmentEl(msg.attachment));
+<<<<<<< HEAD
+=======
+=======
+  const bubble = document.createElement("div");
+  bubble.className = "m-bubble";
+  renderMessageText(bubble, msg.text);
+
+  body.append(head, bubble);
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 
   if (msg.assignmentId) {
     const assignment = getAssignments().find((a) => a.id === msg.assignmentId);
@@ -318,7 +353,14 @@ function deleteRoom(id) {
   const rooms = getRooms().filter((r) => r.id !== id);
   saveRooms(rooms);
   const chat = getChat();
+<<<<<<< HEAD
   (chat[id] || []).forEach((m) => { if (m.attachment) removeFileData(m.attachment.id); }); // free the storage
+=======
+<<<<<<< HEAD
+  (chat[id] || []).forEach((m) => { if (m.attachment) removeFileData(m.attachment.id); }); // free the storage
+=======
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
   delete chat[id];
   saveChat(chat);
   saveAssignments(getAssignments().filter((a) => a.roomId !== id));
@@ -533,6 +575,10 @@ $("confirm-yes").addEventListener("click", () => {
   closeDialog(confirmDialog, () => { if (action) action(); });
 });
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 /* =========================================================
    File sharing
    The browser only gives us ~5 MB of localStorage for the WHOLE site, so:
@@ -872,6 +918,24 @@ function sendMessage(event) {
   }
   chatForm.reset();
   clearPending();
+<<<<<<< HEAD
+=======
+=======
+/* ---------- sending a plain message ---------- */
+function sendMessage(event) {
+  event.preventDefault();
+  const text = messageInput.value.trim();
+  if (!text || !currentRoomId) return;
+
+  const chat = getChat();
+  chat[currentRoomId] = [
+    ...(chat[currentRoomId] || []),
+    { id: makeId(), fromEmail: me.email, fromName: me.name, text, time: new Date().toISOString() },
+  ];
+  saveChat(chat);
+  chatForm.reset();
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
   closeMentionPopup();
   renderMessages();
 }

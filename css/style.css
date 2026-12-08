@@ -430,6 +430,10 @@ a.friend-avatar { text-decoration: none; }
 .notif-expanded-list .notif-item-body p { font-size: .9rem; }
 
 /* ---------- 15. Account / profile page ---------- */
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 /* Hero: the banner colour is strongest at the top and melts into the page background,
    so the profile never ends in a hard edge. --banner is set per profile from its owner's choice. */
 .profile-hero { --bs: 55%; --banner: var(--primary); padding: 1.8rem 1.8rem 1.5rem; border-radius: 14px;
@@ -471,6 +475,21 @@ a.friend-avatar { text-decoration: none; }
   color: var(--done); background: rgba(34, 197, 94, .14); padding: .35rem .8rem; border-radius: 999px; }
 .profile-status-pill.pending { color: var(--doing); background: rgba(56, 189, 248, .14); }
 .profile-actions { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+<<<<<<< HEAD
+=======
+=======
+.profile-card { display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: .5rem; padding: 2.4rem 1.5rem; }
+.profile-card .big-avatar { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: .4rem; }
+.profile-card .profile-name { font-size: 1.25rem; font-weight: 800; }
+.profile-card .profile-email { color: var(--muted); font-size: .85rem; margin-bottom: .6rem; }
+.profile-status-pill { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700;
+  color: var(--done); background: rgba(34, 197, 94, .14); padding: .35rem .8rem; border-radius: 999px; }
+.profile-status-pill.pending { color: var(--doing); background: rgba(56, 189, 248, .14); }
+.profile-actions { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; justify-content: center; }
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 .profile-actions .dlg-btn { margin-top: 0; width: auto; padding: .6rem 1.3rem; }
 
 /* ---------- 16. Friend requests page ---------- */
@@ -690,6 +709,7 @@ a.friend-avatar { text-decoration: none; }
 .chat-drop-active { outline: 2px dashed var(--primary); outline-offset: -6px; }
 
 .image-modal { width: min(760px, 94vw); }
+<<<<<<< HEAD
 .image-modal img { display: block; max-width: 100%; max-height: 65vh; margin: 0 auto 1rem; border-radius: 10px; object-fit: contain; }
 
 /* =========================================================
@@ -737,3 +757,6 @@ a.friend-avatar { text-decoration: none; }
   .note-back { display: grid; }
   .note-editor { min-height: 70vh; }
 }
+=======
+.image-modal img { display: block; max-width: 100%; max-height: 65vh; margin: 0 auto 1rem; border-radius: 10px; object-fit: contain; }
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe

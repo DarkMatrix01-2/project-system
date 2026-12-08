@@ -62,7 +62,14 @@
   /* ---------- build the merged, derived notification list ---------- */
   function buildNotifications(me) {
     const list = [];
+<<<<<<< HEAD
     const prefs = getSettings(); // Settings > Notifications
+=======
+<<<<<<< HEAD
+    const prefs = getSettings(); // Settings > Notifications
+=======
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 
     // Mentions: scan every room's chat for "@MyUsername".
     const chat = loadData(CHAT_KEY, {});
@@ -75,7 +82,14 @@
         if (mentionPattern.test(msg.text)) {
           list.push({
             id: `mention:${msg.id}`,
+<<<<<<< HEAD
             type: "mentions",
+=======
+<<<<<<< HEAD
+            type: "mentions",
+=======
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
             icon: "alternate_email",
             text: `${msg.fromName} mentioned you in #${roomName(roomId)}`,
             time: msg.time,
@@ -91,7 +105,14 @@
       .forEach((a) => {
         list.push({
           id: `assign:${a.id}`,
+<<<<<<< HEAD
           type: "assignments",
+=======
+<<<<<<< HEAD
+          type: "assignments",
+=======
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
           icon: "task_alt",
           text: `${a.fromName} assigned you "${a.title}"${a.due ? ` -- due ${a.due}` : ""}`,
           time: a.createdAt || a.due || "",
@@ -105,7 +126,14 @@
       .forEach((r) => {
         list.push({
           id: `friendreq:${r.id}`,
+<<<<<<< HEAD
           type: "friendRequests",
+=======
+<<<<<<< HEAD
+          type: "friendRequests",
+=======
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
           icon: "person_add",
           text: `${r.fromName} sent you a friend request`,
           time: r.createdAt || "",
@@ -113,18 +141,39 @@
         });
       });
 
+<<<<<<< HEAD
     // This account's own task deadlines: overdue, due today, or due within the chosen window.
+=======
+<<<<<<< HEAD
+    // This account's own task deadlines: overdue, due today, or due within the chosen window.
+=======
+    // This account's own task deadlines: overdue, due today, or due within 2 days.
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     loadUserData(TASKS_KEY, []).forEach((t) => {
       if (!t.due || t.status === "done") return;
       const due = new Date(`${t.due}T00:00:00`);
       const diffDays = Math.round((due - today) / 86400000);
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
       if (diffDays > prefs.deadlineDays) return;
       const label = diffDays < 0 ? `is overdue (was due ${t.due})` : diffDays === 0 ? "is due today" : `is due soon (${t.due})`;
       list.push({
         id: `deadline:${t.id}:${t.due}`,
         type: "deadlines",
+<<<<<<< HEAD
+=======
+=======
+      if (diffDays > 2) return;
+      const label = diffDays < 0 ? `is overdue (was due ${t.due})` : diffDays === 0 ? "is due today" : `is due soon (${t.due})`;
+      list.push({
+        id: `deadline:${t.id}:${t.due}`,
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
         icon: diffDays < 0 ? "warning" : "schedule",
         text: `"${t.title}" ${label}`,
         time: t.due,
@@ -132,7 +181,15 @@
       });
     });
 
+<<<<<<< HEAD
     return list.filter((n) => prefs.notif[n.type] !== false);
+=======
+<<<<<<< HEAD
+    return list.filter((n) => prefs.notif[n.type] !== false);
+=======
+    return list;
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
   }
 
   function sortedNotifications(me) {
@@ -257,11 +314,23 @@
   }
 
   /* ---------- keep it live across tabs ---------- */
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
   // Settings page toggles a category / the deadline window / renames the account.
   document.addEventListener("stackzen:settingschange", render);
   window.addEventListener("storage", (e) => {
     if (!e.key) return;
     if (e.key === CHAT_KEY || e.key === ASSIGN_KEY || e.key === "sz_friend_requests" || e.key.startsWith(`${TASKS_KEY}__`) || e.key.startsWith(`${SETTINGS_KEY}__`)) {
+<<<<<<< HEAD
+=======
+=======
+  window.addEventListener("storage", (e) => {
+    if (!e.key) return;
+    if (e.key === CHAT_KEY || e.key === ASSIGN_KEY || e.key === "sz_friend_requests" || e.key.startsWith(`${TASKS_KEY}__`)) {
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
       render();
     }
   });

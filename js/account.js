@@ -1,5 +1,14 @@
+<<<<<<< HEAD
 /* Account / profile page: a banner hero (colour chosen in Settings > Profile), stat tiles and an
    About Me tab. Editing anything sends you to Settings, like Nexus Mods does. No ?user= param (or it matches your own email) shows
+=======
+<<<<<<< HEAD
+/* Account / profile page: a banner hero (colour chosen in Settings > Profile), stat tiles and an
+   About Me tab. Editing anything sends you to Settings, like Nexus Mods does. No ?user= param (or it matches your own email) shows
+=======
+/* Account / profile page. No ?user= param (or it matches your own email) shows
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
    YOUR profile -- this is what "Account details" in the profile menu opens.
    ?user=<email> shows that account's profile instead, which is where a
    clicked avatar/name in the chatroom or friends list lands. Needs storage.js.
@@ -7,11 +16,23 @@
    etc. on the same page (see the FRIEND_REQUESTS_KEY bug from earlier). */
 (function () {
   const FRIENDS_KEY = "sz_friends";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
   const ROOMS_KEY = "sz_rooms";
   const TASKS_KEY = "sz_tasks";
 
   const $ = (id) => document.getElementById(id);
   const pageEl = $("profile-page");
+<<<<<<< HEAD
+=======
+=======
+
+  const $ = (id) => document.getElementById(id);
+  const cardEl = $("profile-card");
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 
   const session = getSession();
   const me = session ? { email: session.email, name: session.username } : null;
@@ -108,6 +129,10 @@
     return wrap;
   }
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -136,11 +161,29 @@
 
   function render() {
     if (!me) { showMessage("Log in to view a profile."); return; }
+<<<<<<< HEAD
+=======
+=======
+  function render() {
+    cardEl.replaceChildren();
+    if (!me) {
+      const p = document.createElement("p");
+      p.className = "requests-empty";
+      p.textContent = "Log in to view a profile.";
+      cardEl.append(p);
+      return;
+    }
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
 
     const params = new URLSearchParams(location.search);
     const requestedEmail = params.get("user");
     const viewingSelf = !requestedEmail || requestedEmail === me.email;
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
     const target = getRegisteredUsers().find((u) => u.email === (viewingSelf ? me.email : requestedEmail));
     if (!target) { showMessage("That account doesn't exist."); return; }
     const targetEmail = target.email;
@@ -223,10 +266,61 @@
     }
 
     pageEl.replaceChildren(hero, stats, about);
+<<<<<<< HEAD
+=======
+=======
+    let targetEmail = me.email;
+    let targetName = me.name;
+    if (!viewingSelf) {
+      const match = getRegisteredUsers().find((u) => u.email === requestedEmail);
+      if (!match) {
+        const p = document.createElement("p");
+        p.className = "requests-empty";
+        p.textContent = "That account doesn't exist.";
+        cardEl.append(p);
+        return;
+      }
+      targetEmail = match.email;
+      targetName = match.username;
+    }
+
+    const avatar = document.createElement("div");
+    avatar.className = "big-avatar";
+    avatar.style.background = colorFor(targetEmail);
+    avatar.textContent = initials(targetName);
+
+    const name = document.createElement("div");
+    name.className = "profile-name";
+    name.textContent = targetName;
+
+    const email = document.createElement("div");
+    email.className = "profile-email";
+    email.textContent = targetEmail;
+
+    cardEl.append(avatar, name, email);
+
+    if (viewingSelf) {
+      const you = document.createElement("span");
+      you.className = "profile-status-pill";
+      you.textContent = "This is you";
+      cardEl.append(you);
+    } else {
+      cardEl.append(relationshipSection(targetEmail, targetName));
+    }
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
   }
 
   render();
   window.addEventListener("storage", (e) => {
+<<<<<<< HEAD
     if (e.key === "sz_friend_requests" || e.key === "stackzen_users" || e.key === ROOMS_KEY || (e.key && e.key.startsWith("sz_friends__"))) render();
+=======
+<<<<<<< HEAD
+    if (e.key === "sz_friend_requests" || e.key === "stackzen_users" || e.key === ROOMS_KEY || (e.key && e.key.startsWith("sz_friends__"))) render();
+=======
+    if (e.key === "sz_friend_requests" || (e.key && e.key.startsWith("sz_friends__"))) render();
+>>>>>>> 2b58959c56da86013f2e685bc50bc4ddb9e2a458
+>>>>>>> 8cb8930ce5332beed72609fb064b1a697c0e34fe
   });
 })();
