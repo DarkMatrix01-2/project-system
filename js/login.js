@@ -58,9 +58,19 @@ async function hash(text) {
 }
 
 async function loginRequest(email, password) {
-  const user = readUsers().find((u) => u.email === email.toLowerCase());
+  const users = readUsers();
+  const user = users.find((u) => u.email === email.toLowerCase());
   if (!user || user.passwordHash !== (await hash(password))) return { ok: false };
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ username: user.username, email: user.email }));
+  user.lastLogin = new Date().toISOString(); // shown on the profile as "Last login"
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  // sessionStorage, not localStorage: keeps this account scoped to this one tab,
+  // so a second tab can log in as a different account without switching this one.
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify({ username: user.username, email: user.email }));
+  // remember it for "Switch to another account" -- in this tab only (see storage.js)
+  try {
+    const tabAccounts = JSON.parse(sessionStorage.getItem("stackzen_tab_accounts")) || [];
+    if (!tabAccounts.includes(user.email)) sessionStorage.setItem("stackzen_tab_accounts", JSON.stringify([...tabAccounts, user.email]));
+  } catch (e) {}
   return { ok: true, user };
 }
 
@@ -71,7 +81,7 @@ async function registerRequest(username, email, password) {
   );
   if (taken) return { ok: false, reason: "duplicate" };
 
-  users.push({ username, email: email.toLowerCase(), passwordHash: await hash(password) });
+  users.push({ username, email: email.toLowerCase(), passwordHash: await hash(password), createdAt: new Date().toISOString() });
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
   return { ok: true };
 }
@@ -191,6 +201,6 @@ document.getElementById("continue-btn").addEventListener("click", () => {
 });
 
 document.getElementById("switch-btn").addEventListener("click", () => {
-  localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
   showView("login");
 });

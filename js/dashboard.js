@@ -1,13 +1,17 @@
 // Dashboard: counts, progress bar, upcoming list.
-// getTasks() comes from tasks.js (shared storage key, shared across pages).
+// getTasks() and getDisplayStatus() come from tasks.js (load tasks.js before this file).
 function renderDashboard() {
   const tasks = getTasks();
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const dueDate = (t) => (t.due ? new Date(t.due + "T00:00:00") : null);
-  const isOverdue = (t) => t.status !== "done" && dueDate(t) && dueDate(t) < today;
 
   const counts = { todo: 0, doing: 0, done: 0, overdue: 0 };
-  tasks.forEach((t) => { if (isOverdue(t)) counts.overdue++; else if (counts[t.status] !== undefined) counts[t.status]++; });
+  // getDisplayStatus() lives in tasks.js, so the dashboard, Tasks page and Calendar
+  // all share ONE overdue rule.
+  tasks.forEach((t) => {
+    const s = getDisplayStatus(t);
+    if (counts[s] !== undefined) counts[s]++;
+  });
   Object.keys(counts).forEach((k) => { document.getElementById("count-" + k).textContent = counts[k]; });
 
   const pct = tasks.length ? Math.round((counts.done / tasks.length) * 100) : 0;

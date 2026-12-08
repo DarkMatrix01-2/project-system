@@ -3,42 +3,258 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Study rooms · StackZen</title>
+  <title>Chatroom · StackZen</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Round">
   <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body data-page="rooms">
-  <nav class="nav">
-    <a class="logo" href="../index.html">StackZen</a>
-    <a class="nav-link" href="../index.html" data-page="home">Dashboard</a>
-    <a class="nav-link" href="tasks.html" data-page="tasks">Tasks</a>
-    <a class="nav-link" href="rooms.html" data-page="rooms">Study rooms</a>
-    <a class="nav-link" href="resources.html" data-page="resources">Resources</a>
-    <button class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark mode">◐</button>
-  </nav>
 
-  <main>
-    <h2>Study rooms</h2>
-    <p class="note">Chat is a simulation that saves messages in this browser only. Live multi-user chat and calls need a server, which the lab rules don't allow.</p>
+  <!-- ===== SHELL (same block as index.html / tasks.html) ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Main menu">
+    <button class="tray-item" id="menu-toggle" aria-expanded="false" aria-label="Toggle menu">
+      <span class="material-icons-round">menu</span>
+    </button>
+    <nav class="side-nav">
+      <a class="tray-item" href="../index.html" data-page="home"><span class="material-icons-round">home</span><span class="label">Home</span></a>
+      <a class="tray-item" href="settings.html" data-page="settings"><span class="material-icons-round">settings</span><span class="label">Settings</span></a>
+      <a class="tray-item" href="rooms.html" data-page="rooms"><span class="material-icons-round">chat</span><span class="label">Chatroom</span></a>
+      <a class="tray-item" href="tasks.html" data-page="tasks"><span class="material-icons-round">task_alt</span><span class="label">To do</span></a>
+      <a class="tray-item" href="calendar.html" data-page="calendar"><span class="material-icons-round">calendar_month</span><span class="label">Calendar</span></a>
+      <a class="tray-item" href="notepad.html" data-page="notepad"><span class="material-icons-round">edit_note</span><span class="label">Notepad</span></a>
+    </nav>
+  </aside>
 
-    <div class="card chat">
-      <ul class="room-list" id="room-list">
-        <li class="active">#calculus</li>
-        <li>#data-structures</li>
-        <li>#networking</li>
-      </ul>
-      <div>
-        <div class="messages" id="messages"></div>
-        <form class="form-row" id="chat-form">
-          <input class="grow" id="message-input" placeholder="Message the room" aria-label="Message">
-          <button class="btn btn-secondary">Send</button>
-        </form>
+  <div class="content">
+    <header class="topbar">
+      <p class="welcome">Welcome to <span class="brand">StackZen</span>, <span id="username">User</span></p>
+      <button class="round-btn" id="theme-toggle" aria-label="Toggle light or dark mode">
+        <span class="material-icons-round" id="theme-icon">dark_mode</span>
+      </button>
+      <div class="notif-wrap" id="notif-wrap">
+        <button class="round-btn" id="notif-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="Notifications">
+          <span class="material-icons-round">notifications</span>
+          <span class="notif-dot" id="notif-dot" hidden></span>
+        </button>
+        <div class="notif-popover" id="notif-popover" role="menu">
+          <div class="notif-popover-head">
+            <strong>Notifications</strong>
+            <button class="text-btn" id="notif-mark-all" type="button">Mark all as read</button>
+          </div>
+          <div class="notif-list" id="notif-list-preview"></div>
+          <button class="notif-show-all" id="notif-show-all" type="button">Show all</button>
+        </div>
       </div>
+      <div class="profile">
+        <button class="avatar-btn" id="profile-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="Account">
+          <span class="material-icons-round">account_box</span>
+        </button>
+        <div class="profile-menu" id="profile-menu" role="menu">
+          <div class="profile-head">
+            <span class="material-icons-round big">account_box</span>
+            <strong id="profile-name">Username</strong>
+          </div>
+          <hr>
+          <a class="tray-item" role="menuitem" href="account.html" data-page="account">Account details</a>
+          <a class="tray-item" role="menuitem" href="friend-requests.html" data-page="friend-requests">
+            Friends <span class="new-badge" id="friend-request-badge" hidden>0</span>
+          </a>
+          <a class="tray-item" role="menuitem" href="login.html?add=1" data-page="add-account">Switch to another account</a>
+          <button class="tray-item" role="menuitem" id="logout-open">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <h2>Chatrooms</h2>
+
+      <div class="chat-layout">
+
+        <!-- rooms + friends rail -->
+        <aside class="rooms-panel panel">
+          <div class="rooms-panel-head">
+            <h3>Rooms</h3>
+            <button class="icon-sm" id="add-room-btn" type="button" aria-label="New room">
+              <span class="material-icons-round">add</span>
+            </button>
+          </div>
+          <ul class="room-list" id="room-list"></ul>
+
+          <div class="friends-section">
+            <h3>Friends</h3>
+            <div class="friends-search">
+              <input id="friend-search-input" placeholder="Search by username" autocomplete="off">
+            </div>
+            <div id="friend-search-results"></div>
+            <p class="friends-divider">Your friends</p>
+            <ul class="friends-list" id="friends-list"></ul>
+            <p class="friends-divider" id="sent-requests-divider" hidden>Requests sent</p>
+            <ul class="friends-list" id="sent-requests-list"></ul>
+          </div>
+        </aside>
+
+        <!-- chat -->
+        <section class="chat-panel panel">
+          <div class="chat-head">
+            <div>
+              <div class="room-title" id="room-title">#calculus</div>
+              <div class="room-sub" id="room-sub">Simulated room</div>
+            </div>
+            <div class="chat-head-actions">
+              <button class="icon-btn" id="members-open-btn" type="button" aria-label="Manage members (invite or kick)">
+                <span class="material-icons-round">group</span>
+              </button>
+              <button class="task-toggle-btn" id="task-open-btn" type="button">
+                <span class="material-icons-round">task_alt</span> Project Task
+              </button>
+            </div>
+          </div>
+
+          <div class="messages" id="messages"></div>
+
+          <!-- file waiting to be sent + error line -->
+          <div class="attach-preview" id="attach-preview" hidden></div>
+          <p class="attach-status" id="attach-status" role="alert" hidden></p>
+
+          <form class="chat-input-row" id="chat-form">
+            <div class="mention-popup" id="mention-popup"></div>
+            <button class="attach-btn" id="attach-btn" type="button" aria-label="Attach a file" title="Attach a file (max 1 MB, photos are resized automatically)">
+              <span class="material-icons-round">attach_file</span>
+            </button>
+            <input id="file-input" type="file" hidden>
+            <input id="message-input" placeholder="Message — @ mention, paste a link, or attach" aria-label="Message" autocomplete="off">
+            <button class="send-btn" type="submit" aria-label="Send">
+              <span class="material-icons-round" style="font-size:20px">send</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- assigned to me -->
+        <aside class="assigned-panel panel">
+          <h3>Assigned to me <span class="new-badge" id="assigned-badge" hidden>NEW</span></h3>
+          <p class="sub">Tasks teammates gave you in chat</p>
+          <div id="assigned-list"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- slide-out: create + assign a Project Task -->
+  <div class="task-slideout-backdrop" id="task-slideout-backdrop"></div>
+  <aside class="task-slideout" id="task-slideout" aria-label="Create project task">
+    <div class="task-slideout-head">
+      <span class="material-icons-round lead">task_alt</span>
+      <h3>New Project Task</h3>
+      <button class="icon-btn" id="task-slideout-close" aria-label="Close"><span class="material-icons-round">close</span></button>
     </div>
-  </main>
+    <form class="task-slideout-body" id="assign-form">
+      <div class="field">
+        <label for="assign-title">Title</label>
+        <input id="assign-title" maxlength="60" placeholder="e.g. Practice set" required>
+      </div>
+      <div class="field">
+        <label for="assign-desc">Description</label>
+        <textarea id="assign-desc" maxlength="200" placeholder="What needs to be done"></textarea>
+      </div>
+      <div class="field">
+        <label for="assign-due">Due date</label>
+        <input type="date" id="assign-due" required>
+      </div>
+      <div class="field">
+        <label for="assign-to">Assign to</label>
+        <select id="assign-to" required></select>
+      </div>
+      <p class="form-error" id="assign-error"></p>
+    </form>
+    <div class="task-slideout-actions">
+      <button type="button" class="dlg-btn" id="assign-cancel-btn">Cancel</button>
+      <button type="submit" form="assign-form" class="dlg-btn primary">Create &amp; assign</button>
+    </div>
+  </aside>
+
+  <!-- Room create / edit (rename + manage members) -->
+  <dialog class="modal" id="room-dialog" aria-labelledby="room-dialog-title">
+    <h2 id="room-dialog-title">New room</h2>
+    <form id="room-form" novalidate>
+      <div class="field">
+        <input id="room-name-input" maxlength="24" placeholder="Room name (without #)" aria-label="Room name">
+        <p class="form-error" id="room-name-error"></p>
+      </div>
+
+      <div class="field">
+        <label style="font-size:.8rem;font-weight:700;color:var(--muted)">Visibility</label>
+        <div class="visibility-toggle" id="visibility-toggle">
+          <button type="button" class="vis-btn active" data-vis="public">
+            <span class="material-icons-round">public</span> Public
+          </button>
+          <button type="button" class="vis-btn" data-vis="private">
+            <span class="material-icons-round">lock</span> Private
+          </button>
+        </div>
+        <p class="field-hint" id="visibility-hint">Anyone can find and join this room.</p>
+      </div>
+
+      <div class="field">
+        <label style="font-size:.8rem;font-weight:700;color:var(--muted)">Members</label>
+        <div class="member-chip-list" id="member-chip-list"></div>
+        <div class="add-member-row">
+          <input id="add-member-input" placeholder="Add by username" aria-label="Add member by username">
+          <button type="button" id="add-member-btn">Add</button>
+        </div>
+        <div class="friend-quickadd-list" id="friend-quickadd-list"></div>
+        <p class="form-error" id="room-member-error"></p>
+      </div>
+
+      <div class="modal-actions">
+        <div class="modal-row">
+          <button type="button" class="dlg-btn danger" id="room-delete-btn" hidden>Delete</button>
+          <button type="submit" class="dlg-btn" id="room-save-btn">Add</button>
+        </div>
+        <button type="button" class="dlg-btn primary" id="room-cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Shared delete confirmation -->
+  <!-- Image preview (opened by clicking a shared picture) -->
+  <dialog class="modal image-modal" id="image-dialog" aria-labelledby="image-dialog-name">
+    <h2 id="image-dialog-name"></h2>
+    <img id="image-dialog-img" alt="">
+    <div class="modal-actions">
+      <button type="button" class="dlg-btn" id="image-dialog-download">Download</button>
+      <button type="button" class="dlg-btn primary" id="image-dialog-close">Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="logout" id="confirm-dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Are you sure you want to delete "X"?</h2>
+    <p id="confirm-detail" hidden></p>
+    <button class="dlg-btn" id="confirm-yes">Yes</button>
+    <button class="dlg-btn primary" id="confirm-no" autofocus>No</button>
+  </dialog>
+
+  <dialog class="logout" id="logout-dialog" aria-labelledby="logout-title">
+    <h2 id="logout-title">Are you sure you want to logout?</h2>
+    <p>We're going to miss you!</p>
+    <button class="dlg-btn" id="logout-yes">Yes</button>
+    <button class="dlg-btn primary" id="logout-no" autofocus>No</button>
+  </dialog>
+  <!-- ===== END SHELL ===== -->
+
+  <dialog class="notif-expanded" id="notif-expanded" aria-labelledby="notif-expanded-title">
+    <div class="notif-expanded-head">
+      <h2 id="notif-expanded-title">Notifications</h2>
+      <button class="text-btn" id="notif-expanded-mark-all" type="button">Mark all as read</button>
+      <button class="icon-btn" id="notif-expanded-close" type="button" aria-label="Close"><span class="material-icons-round">close</span></button>
+    </div>
+    <div class="notif-expanded-list" id="notif-list-full"></div>
+  </dialog>
 
   <script src="../js/storage.js"></script>
   <script src="../js/theme.js"></script>
+  <script src="../js/tasks.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/notifications.js"></script>
   <script src="../js/rooms.js"></script>
 </body>
 </html>

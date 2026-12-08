@@ -8,7 +8,7 @@ const SELECTED_LIST_KEY = "sz_selected_list";
 let lists = getLists();
 let tasks = getTasks();
 let selectedListId = (() => {
-  try { return localStorage.getItem(SELECTED_LIST_KEY); } catch (e) { return null; }
+  try { return localStorage.getItem(scopedKey(SELECTED_LIST_KEY)); } catch (e) { return null; }
 })();
 
 const $ = (id) => document.getElementById(id);
@@ -28,8 +28,9 @@ function persistTasks() { saveTasks(tasks); }
 function setSelectedList(id) {
   selectedListId = id;
   try {
-    if (id) localStorage.setItem(SELECTED_LIST_KEY, id);
-    else localStorage.removeItem(SELECTED_LIST_KEY);
+    const key = scopedKey(SELECTED_LIST_KEY);
+    if (id) localStorage.setItem(key, id);
+    else localStorage.removeItem(key);
   } catch (e) {}
 }
 
@@ -76,7 +77,9 @@ function renderListNav() {
     deleteBtn.innerHTML = '<span class="material-icons-round">delete</span>';
     deleteBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      openConfirm(`Are you sure you want to delete "${list.name}"?`, () => deleteList(list.id));
+      const count = tasks.filter((t) => t.listId === list.id).length;
+      openConfirm(`Are you sure you want to delete "${list.name}"?`, () => deleteList(list.id),
+        count ? `Its ${count} task${count === 1 ? "" : "s"} will be deleted too. This can't be undone.` : "");
     });
 
     li.append(select, editBtn, deleteBtn);
@@ -108,9 +111,16 @@ function createTaskCard(task) {
   card.className = "task-card";
   card.dataset.status = getDisplayStatus(task);
   card.tabIndex = 0;
+  card.draggable = true;
   card.setAttribute("role", "button");
   card.setAttribute("aria-label", `View "${task.title}"`);
   card.addEventListener("click", () => openViewDialog(task));
+  card.addEventListener("dragstart", (e) => {
+    card.classList.add("dragging");
+    e.dataTransfer.setData("text/plain", task.id);
+    e.dataTransfer.effectAllowed = "move";
+  });
+  card.addEventListener("dragend", () => card.classList.remove("dragging"));
   card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewDialog(task); }
   });
@@ -148,7 +158,7 @@ function createTaskCard(task) {
   });
 
   actions.append(starBtn, editBtn, deleteBtn);
-  head.append(title, actions);
+  head.append(actions, title); // actions first: they float right and the title wraps around them
   card.append(head);
 
   if (task.description) {
@@ -225,6 +235,30 @@ function renderBoard() {
     }
 
     column.append(head, cardsBox);
+
+    // Dragging a card onto a column sets its real status to that column's. "Overdue" isn't a
+    // storable status (it's just a past due date), so it isn't a drop target.
+    if (status !== "overdue") {
+      column.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        column.classList.add("drag-over");
+      });
+      column.addEventListener("dragleave", (e) => {
+        if (!column.contains(e.relatedTarget)) column.classList.remove("drag-over");
+      });
+      column.addEventListener("drop", (e) => {
+        e.preventDefault();
+        column.classList.remove("drag-over");
+        const id = e.dataTransfer.getData("text/plain");
+        const task = tasks.find((t) => t.id === id);
+        if (!task || task.status === status) return;
+        task.status = status;
+        persistTasks();
+        renderBoard();
+      });
+    }
+
     board.append(column);
   });
 }
@@ -343,6 +377,12 @@ function openTaskDialog(mode, { status, task } = {}) {
 $("task-cancel-btn").addEventListener("click", () => closeDialog(taskDialog));
 taskDialog.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(taskDialog); });
 
+// Clicking anywhere on the date field (icon, padding, the "dd/mm/yyyy" text) opens the
+// native picker, not just the small calendar-icon hit target the browser gives by default.
+taskDueInput.closest(".date-field")?.addEventListener("click", () => {
+  try { taskDueInput.showPicker?.(); } catch (e) {}
+});
+
 taskDeleteBtn.addEventListener("click", () => {
   if (!editingTask) return;
   const name = editingTask.title;
@@ -419,10 +459,13 @@ taskViewDialog.addEventListener("cancel", (e) => { e.preventDefault(); closeDial
 
 const confirmDialog = $("confirm-dialog");
 const confirmTitle = $("confirm-title");
+const confirmDetail = $("confirm-detail");
 let confirmAction = null;
 
-function openConfirm(message, onYes) {
+function openConfirm(message, onYes, detail) {
   confirmTitle.textContent = message;
+  confirmDetail.textContent = detail || "";
+  confirmDetail.hidden = !detail;
   confirmAction = onYes;
   confirmDialog.showModal();
 }
